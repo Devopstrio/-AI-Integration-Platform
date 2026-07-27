@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  ai-integration-platform-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - DEFAULT_RATE_LIMIT_RPM=1000
+      - ENABLE_WEBHOOK_DISPATCH=true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
